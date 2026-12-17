@@ -28,17 +28,17 @@ jobs:
         run: |
           git clone --depth 1 --branch "${GITHUB_REF_NAME:-main}" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
+      # Uses the Python that's already on GitHub's Ubuntu runner (the builder needs only the standard library),
+      # so there's no setup-python action to go out of date.
       - name: Test the builder
-        run: python -m unittest discover -s tests
+        run: |
+          python3 --version
+          python3 -m unittest discover -s tests
 
       - name: Build the feed
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}     # optional - makes the run ~10x faster
-        run: python builder/build_feed.py
+        run: python3 builder/build_feed.py
 
       - name: Publish the feed
         run: |
