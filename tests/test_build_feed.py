@@ -29,6 +29,36 @@ class VersionTests(unittest.TestCase):
         self.assertEqual((v, p, ver), ("notepad-plus-plus", "notepad++", "8.6.2"))
 
 
+class CleanVersionTests(unittest.TestCase):
+    def test_vendor_wording(self):
+        cv = bf.clean_version
+        self.assertEqual(cv("Versions 2026.2.1 and earlier"), ("2026.2.1", "le"))
+        self.assertEqual(cv("< 26.2.5"), ("26.2.5", "lt"))
+        self.assertEqual(cv("<= 4.1"), ("4.1", "le"))
+        self.assertEqual(cv("< 2.55.0.windows.4"), ("2.55.0.windows.4", "lt"))
+        self.assertEqual(cv("24.12.5 (Legacy version for v14.7 client)"), ("24.12.5", None))
+        self.assertEqual(cv("3.14.0a1"), ("3.14.0", None))
+        self.assertEqual(cv("2.7_alpha1"), ("2.7", None))
+        self.assertEqual(cv("2.1_rc10"), ("2.1", None))
+        self.assertEqual(cv("5.0.8703_qs"), ("5.0.8703", None))
+        self.assertEqual(cv("6.2.7-1077"), ("6.2.7-1077", None))
+        self.assertEqual(cv("98.145(86)"), ("98.145(86)", None))
+        self.assertEqual(cv("1f9753c"), (None, None))
+        self.assertEqual(cv("*"), (None, None))
+        self.assertEqual(cv("n/a"), (None, None))
+
+    def test_cna_wording_becomes_ranges(self):
+        rec = {"containers": {"cna": {"affected": [
+            {"vendor": "Foxit", "product": "PDF Editor", "versions": [{"version": "Versions 2026.2.1 and earlier", "status": "affected"}]},
+            {"vendor": "Git", "product": "git for windows", "versions": [{"version": "< 2.55.0.windows.4", "status": "affected"}]},
+            {"vendor": "TDF", "product": "LibreOffice", "versions": [{"version": "26.8", "lessThan": "< 26.8.2", "status": "affected"}]},
+            {"vendor": "X", "product": "Temurin", "versions": [{"version": "0", "lessThan": "1f9753c", "status": "affected"}]}]}}}
+        self.assertEqual(bf.ranges_from_cna_record(rec, None, "pdf editor"), [(None, None, "2026.2.1", True)])
+        self.assertEqual(bf.ranges_from_cna_record(rec, None, "^git"), [(None, None, "2.55.0.windows.4", False)])
+        self.assertEqual(bf.ranges_from_cna_record(rec, None, "libreoffice"), [("26.8", True, "26.8.2", False)])
+        self.assertEqual(bf.ranges_from_cna_record(rec, None, "temurin"), [])
+
+
 class NvdRangeTests(unittest.TestCase):
     keys = {"7-zip:7-zip"}
 

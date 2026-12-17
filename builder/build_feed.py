@@ -58,6 +58,38 @@ def has_digit(v):
     return bool(v) and bool(re.search(r"\d", str(v)))
 
 
+_PRERELEASE = re.compile(r"^(\d+(?:\.\d+)*)[._-]?(?:a|b|rc|alpha|beta|pre|preview|dev|qs)\d*$", re.I)
+
+
+def clean_version(v):
+    """Vendor free text -> (version, op). op is 'lt' / 'le' when the text says '< X' / 'X and earlier'.
+    Returns (None, None) when there's no usable version (empty, '*', a commit hash, words only)."""
+    if v is None:
+        return None, None
+    t = str(v).strip()
+    op = None
+    if t.startswith("<="):
+        op, t = "le", t[2:]
+    elif t.startswith("<"):
+        op, t = "lt", t[1:]
+    if re.search(r"\b(and|or) (earlier|prior|below|lower|older)\b|\band before\b", t, re.I):
+        op = op or "le"
+    t = re.sub(r"^[^\d]*", "", t)                 # 'Versions 13.2.7', 'v2.1', 'version 3'
+    t = t.split()[0] if t.split() else ""          # drop '(Legacy version ...)', 'and earlier'
+    m = _PRERELEASE.match(t)
+    if m:
+        t = m.group(1)                             # 3.14.0a1 -> 3.14.0, 2.7_alpha1 -> 2.7
+    if not t or not t[0].isdigit():
+        return None, None
+    if re.fullmatch(r"[0-9a-f]{7,40}", t, re.I) and re.search(r"[a-f]", t, re.I):
+        return None, None                          # a commit hash, not a version
+    return t, op
+
+
+def is_zero(v):
+    return bool(v) and bool(re.fullmatch(r"0+(\.0+)*", str(v)))
+
+
 def iso_date(s):
     try:
         return dt.datetime.fromisoformat(str(s).replace("Z", "+00:00")).date().isoformat()
@@ -172,9 +204,13 @@ def range_from_cpe_match(m):
             s, si, e, ei = ver, True, ver, True        # one exact vulnerable version
         else:
             return None                                # "every version" - no fix to point at
-    if not has_digit(e):
-        return None                                    # open-ended: no fixed version yet
-    return (s if has_digit(s) else None, si if has_digit(s) else None, e, bool(ei))
+    e, _ = clean_version(e)
+    s, _ = clean_version(s)
+    if not e:
+        return None                                    # open-ended or unusable: no fixed version to point at
+    if not s or is_zero(s):
+        s, si = None, None
+    return (s, si, e, bool(ei))
 
 
 def ranges_from_nvd_cve(cve, cpe_keys):
@@ -208,18 +244,23 @@ def ranges_from_cna_record(rec, vendor_rx, product_rx):
         for v in a.get("versions") or []:
             if v.get("status") != "affected":
                 continue
-            base = v.get("version")
-            s = base if has_digit(base) and str(base).strip() not in ("0", "0.0") else None
+            s, s_op = clean_version(v.get("version"))
             if v.get("lessThan"):
-                e, ei = v["lessThan"], False
+                e, _ = clean_version(v["lessThan"])
+                ei = False
             elif v.get("lessThanOrEqual"):
-                e, ei = v["lessThanOrEqual"], True
+                e, e_op = clean_version(v["lessThanOrEqual"])
+                ei = e_op != "lt"                      # some vendors put '< X' in lessThanOrEqual
+            elif s and s_op:                           # 'version': '< 2.55.0' or '13.2.7 and earlier'
+                e, ei, s = s, s_op == "le", None
             elif s:
-                e, ei = s, True                        # single affected version
+                e, ei = s, True                        # one exact affected version
             else:
                 continue
-            if not has_digit(e) or str(e).strip() == "*":
+            if not e:
                 continue
+            if not s or is_zero(s) or s_op:
+                s = None
             out.append((s, True if s else None, e, ei))
     return out
 
@@ -382,7 +423,7 @@ def write_summary(feed):
     lines = [
         "# CVE feed summary", "",
         f"Generated {feed['generated']} - High/Critical (CVSS {feed['minScore']}+) only.", "",
-        "| App | Vulnerable ranges | Install at least | Newest CVE | Actively exploited |",
+        "| App | Vulnerable ranges | Highest fixed version | Newest CVE | Actively exploited |",
         "|---|---|---|---|---|",
     ]
     for p in feed["products"]:
