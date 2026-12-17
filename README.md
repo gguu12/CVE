@@ -2,7 +2,7 @@
 
 A daily-built list of common third-party Windows apps and the version ranges that have
 **High or Critical CVEs (CVSS 7.0+)** - the findings that fail a Cyber Essentials Plus scan.
-The MNB Computing CE+ preparation script (`CEPlus-Prep.ps1`, v3.5+) downloads it, compares it with
+The CE+ preparation script (`CEPlus-Prep.ps1`, v3.5+) downloads it, compares it with
 what's installed on each PC (machine-wide and in every user profile), grades anything vulnerable by the
 CE+ 14-day rule, and upgrades it with winget where it can.
 
