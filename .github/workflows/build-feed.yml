@@ -20,7 +20,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@v4
+      # Plain git clone instead of actions/checkout: this repo uses SHA-256 commit IDs,
+      # which actions/checkout can't fetch ("couldn't find remote ref").
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME:-main}" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
 
       - uses: actions/setup-python@v5
         with:
@@ -42,4 +48,4 @@ jobs:
           if git diff --cached --quiet; then echo "Feed unchanged"; exit 0; fi
           git commit -m "Feed update $(date -u +%Y-%m-%d)"
           git pull --rebase origin main
-          git push
+          git push origin HEAD:main
