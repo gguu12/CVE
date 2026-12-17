@@ -80,6 +80,15 @@ class NvdRangeTests(unittest.TestCase):
             {"vulnerable": True, "criteria": "cpe:2.3:a:other:thing:*:*:*:*:*:*:*:*", "versionEndExcluding": "9"}])
         self.assertEqual(bf.ranges_from_nvd_cve(cve, self.keys), [("23.01", True, "23.01", True)])
 
+    def test_other_platforms_skipped(self):
+        keys = {"adobe:acrobat_reader"}
+        cve = nvd_cve("CVE-2026-48294", "2026-06-17T00:00:00.000", 7.8, [
+            {"vulnerable": True, "criteria": "cpe:2.3:a:adobe:acrobat_reader:*:*:*:*:*:android:*:*", "versionEndIncluding": "26.5.2.2"},
+            {"vulnerable": True, "criteria": "cpe:2.3:a:adobe:acrobat_reader:*:*:*:*:*:macos:*:*", "versionEndExcluding": "26.4"},
+            {"vulnerable": True, "criteria": "cpe:2.3:a:adobe:acrobat_reader:*:*:*:*:*:windows:*:*", "versionEndExcluding": "26.003.22183"},
+            {"vulnerable": True, "criteria": "cpe:2.3:a:adobe:acrobat_reader:*:*:*:*:*:*:*:*", "versionEndExcluding": "26.003.22183"}])
+        self.assertEqual(bf.ranges_from_nvd_cve(cve, keys), [(None, None, "26.003.22183", False)] * 2)
+
     def test_open_ended_skipped(self):
         cve = nvd_cve("CVE-2026-0004", "2026-11-20T10:00:00.000", 9.8, [
             {"vulnerable": True, "criteria": "cpe:2.3:a:7-zip:7-zip:*:*:*:*:*:*:*:*"},

@@ -174,6 +174,14 @@ def cna_record_score(rec):
 
 
 # --------------------------------------------------------------------------- version ranges
+def cpe_is_windows_or_any(criteria):
+    """CPE field 10 (target_sw) says which platform an entry is for. Keep Windows and platform-neutral
+    entries; drop android / iphone_os / macos / linux ones (their version numbers differ from Windows)."""
+    parts = re.split(r"(?<!\\):", criteria or "")
+    target = parts[10].lower() if len(parts) > 10 else "*"
+    return target in ("*", "-", "") or "windows" in target
+
+
 def split_cpe(criteria):
     """cpe:2.3:a:vendor:product:version:... -> (vendor, product, version), unescaped and lower-case."""
     parts = re.split(r"(?<!\\):", criteria)
@@ -221,7 +229,7 @@ def ranges_from_nvd_cve(cve, cpe_keys):
                 if not m.get("vulnerable"):
                     continue
                 vendor, product, _ = split_cpe(m.get("criteria", ""))
-                if f"{vendor}:{product}" not in cpe_keys:
+                if f"{vendor}:{product}" not in cpe_keys or not cpe_is_windows_or_any(m.get("criteria", "")):
                     continue
                 r = range_from_cpe_match(m)
                 if r:
