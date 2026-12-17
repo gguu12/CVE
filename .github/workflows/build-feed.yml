@@ -1,0 +1,45 @@
+name: Build CVE feed
+
+on:
+  schedule:
+    - cron: '23 3 * * *'          # every day at 03:23 UTC
+  workflow_dispatch:               # "Run workflow" button on the Actions tab
+  push:
+    branches: [main]
+    paths: ['products.json', 'builder/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-feed
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test the builder
+        run: python -m unittest discover -s tests
+
+      - name: Build the feed
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}     # optional - makes the run ~10x faster
+        run: python builder/build_feed.py
+
+      - name: Publish the feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed/
+          if git diff --cached --quiet; then echo "Feed unchanged"; exit 0; fi
+          git commit -m "Feed update $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push
