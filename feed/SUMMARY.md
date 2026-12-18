@@ -1,6 +1,6 @@
 # CVE feed summary
 
-Generated 2026-12-17T14:53:58Z - High/Critical (CVSS 7.0+) only.
+Generated 2026-12-18T10:07:54Z - High/Critical (CVSS 7.0+) only.
 
 | App | Vulnerable ranges | Highest fixed version | Newest CVE | Actively exploited |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ Generated 2026-12-17T14:53:58Z - High/Critical (CVSS 7.0+) only.
 | Foxit PDF Editor | 148 | newer than 2026.2.1 | CVE-2026-130470 (2026-12-01) |  |
 | LibreOffice | 31 | 26.8.2 | CVE-2026-84443 (2026-11-16) |  |
 | Python 3 | 134 | newer than 3.15.0 | CVE-2026-82049 (2026-09-14) |  |
-| Node.js | 140 | 26.15.0 | CVE-2026-143948 (2026-12-09) | yes |
+| Node.js | 141 | 26.15.1 | CVE-2026-143945 (2026-12-17) | yes |
 | Git for Windows | 123 | 2.55.0.windows.4 | CVE-2026-62960 (2026-08-21) | yes |
 | Visual Studio Code | 36 | 1.149.1 | CVE-2026-122789 (2026-12-08) |  |
 | PowerShell 7 | 36 | 7.6.7 | CVE-2026-96251 (2026-10-13) |  |
