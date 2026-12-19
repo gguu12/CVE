@@ -1,6 +1,6 @@
 # CVE feed summary
 
-Generated 2026-12-18T10:07:54Z - High/Critical (CVSS 7.0+) only.
+Generated 2026-12-19T09:36:33Z - High/Critical (CVSS 7.0+) only.
 
 | App | Vulnerable ranges | Highest fixed version | Newest CVE | Actively exploited |
 |---|---|---|---|---|
@@ -24,10 +24,10 @@ Generated 2026-12-18T10:07:54Z - High/Critical (CVSS 7.0+) only.
 | Adobe Acrobat / Reader | 208 | newer than 26.003.22182 | CVE-2026-140185 (2026-12-08) | yes |
 | Foxit PDF Reader | 57 | newer than 2026.2.1.39815 | CVE-2026-91799 (2026-09-23) |  |
 | Foxit PDF Editor | 148 | newer than 2026.2.1 | CVE-2026-130470 (2026-12-01) |  |
-| LibreOffice | 31 | 26.8.2 | CVE-2026-84443 (2026-11-16) |  |
+| LibreOffice | 32 | 26.8.3 | CVE-2026-101931 (2026-12-18) |  |
 | Python 3 | 134 | newer than 3.15.0 | CVE-2026-82049 (2026-09-14) |  |
 | Node.js | 141 | 26.15.1 | CVE-2026-143945 (2026-12-17) | yes |
-| Git for Windows | 123 | 2.55.0.windows.4 | CVE-2026-62960 (2026-08-21) | yes |
+| Git for Windows | 122 | 2.50.1 | CVE-2025-48384 (2025-07-08) | yes |
 | Visual Studio Code | 36 | 1.149.1 | CVE-2026-122789 (2026-12-08) |  |
 | PowerShell 7 | 36 | 7.6.7 | CVE-2026-96251 (2026-10-13) |  |
 | SQL Server Management Studio | 2 | 22.8.2 | CVE-2026-65669 (2026-09-08) |  |
