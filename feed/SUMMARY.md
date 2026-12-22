@@ -1,6 +1,6 @@
 # CVE feed summary
 
-Generated 2026-12-21T11:04:33Z - High/Critical (CVSS 7.0+) only.
+Generated 2026-12-22T10:36:17Z - High/Critical (CVSS 7.0+) only.
 
 | App | Vulnerable ranges | Highest fixed version | Newest CVE | Actively exploited |
 |---|---|---|---|---|
@@ -13,22 +13,22 @@ Generated 2026-12-21T11:04:33Z - High/Critical (CVSS 7.0+) only.
 | WinRAR | 7 | 7.13 | CVE-2025-8088 (2025-08-08) | yes |
 | TeamViewer | 16 | 26.9.1 | CVE-2026-111584 (2026-10-27) | yes |
 | AnyDesk | 12 | newer than 9.0.4 | CVE-2016-20094 (2026-06-19) |  |
-| RustDesk | 4 | 1.5.0 | CVE-2026-73108 (2026-08-26) |  |
+| RustDesk | 3 | 1.4.7 | CVE-2026-73108 (2026-08-26) |  |
 | Splashtop Streamer | 6 | 3.7.0.0 | CVE-2024-42052 (2024-07-28) |  |
 | Zoom Workplace | 48 | 7.2.0 | CVE-2026-108187 (2026-11-10) |  |
 | Webex | 13 | 40.8.9 | CVE-2020-3588 (2020-11-06) |  |
 | Slack | 0 | - | - | |
-| Mozilla Firefox | 315 | 162.0 | CVE-2026-147095 (2026-12-08) | yes |
+| Mozilla Firefox | 315 | 162.0 | CVE-2026-147124 (2026-12-08) | yes |
 | Mozilla Firefox ESR | 85 | 128.3.0 | CVE-2024-9394 (2024-10-01) |  |
-| Mozilla Thunderbird | 237 | 162.0 | CVE-2026-147095 (2026-12-08) | yes |
+| Mozilla Thunderbird | 237 | 162.0 | CVE-2026-147124 (2026-12-08) | yes |
 | Adobe Acrobat / Reader | 208 | newer than 26.003.22182 | CVE-2026-140185 (2026-12-08) | yes |
 | Foxit PDF Reader | 57 | newer than 2026.2.1.39815 | CVE-2026-91799 (2026-09-23) |  |
 | Foxit PDF Editor | 148 | newer than 2026.2.1 | CVE-2026-130470 (2026-12-01) |  |
 | LibreOffice | 32 | 26.8.3 | CVE-2026-101931 (2026-12-18) |  |
-| Python 3 | 134 | newer than 3.15.0 | CVE-2026-82049 (2026-09-14) |  |
+| Python 3 | 134 | 3.15.1 | CVE-2026-82049 (2026-09-14) |  |
 | Node.js | 141 | 26.15.1 | CVE-2026-143945 (2026-12-17) | yes |
 | Git for Windows | 122 | 2.50.1 | CVE-2025-48384 (2025-07-08) | yes |
-| Visual Studio Code | 36 | 1.149.1 | CVE-2026-122789 (2026-12-08) |  |
+| Visual Studio Code | 35 | 1.149.1 | CVE-2026-139932 (2026-12-08) |  |
 | PowerShell 7 | 36 | 7.6.7 | CVE-2026-96251 (2026-10-13) |  |
 | SQL Server Management Studio | 2 | 22.8.2 | CVE-2026-65669 (2026-09-08) |  |
 | Eclipse Temurin (Java) | 0 | - | - | |
