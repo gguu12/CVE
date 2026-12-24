@@ -1,6 +1,6 @@
 # CVE feed summary
 
-Generated 2026-12-23T10:41:01Z - High/Critical (CVSS 7.0+) only.
+Generated 2026-12-24T10:47:06Z - High/Critical (CVSS 7.0+) only.
 
 | App | Vulnerable ranges | Highest fixed version | Newest CVE | Actively exploited |
 |---|---|---|---|---|
@@ -13,7 +13,7 @@ Generated 2026-12-23T10:41:01Z - High/Critical (CVSS 7.0+) only.
 | WinRAR | 7 | 7.13 | CVE-2025-8088 (2025-08-08) | yes |
 | TeamViewer | 16 | 26.9.1 | CVE-2026-111584 (2026-10-27) | yes |
 | AnyDesk | 12 | newer than 9.0.4 | CVE-2016-20094 (2026-06-19) |  |
-| RustDesk | 3 | 1.4.7 | CVE-2026-73108 (2026-08-26) |  |
+| RustDesk | 2 | newer than 1.4.5 | CVE-2026-30798 (2026-03-05) |  |
 | Splashtop Streamer | 6 | 3.7.0.0 | CVE-2024-42052 (2024-07-28) |  |
 | Zoom Workplace | 48 | 7.2.0 | CVE-2026-108187 (2026-11-10) |  |
 | Webex | 13 | 40.8.9 | CVE-2020-3588 (2020-11-06) |  |
