@@ -1,6 +1,6 @@
 # CVE feed summary
 
-Generated 2026-12-26T10:24:50Z - High/Critical (CVSS 7.0+) only.
+Generated 2026-12-27T10:40:38Z - High/Critical (CVSS 7.0+) only.
 
 | App | Vulnerable ranges | Highest fixed version | Newest CVE | Actively exploited |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ Generated 2026-12-26T10:24:50Z - High/Critical (CVSS 7.0+) only.
 | Node.js | 141 | 26.15.1 | CVE-2026-143945 (2026-12-17) | yes |
 | Git for Windows | 122 | 2.50.1 | CVE-2025-48384 (2025-07-08) | yes |
 | Visual Studio Code | 35 | 1.149.1 | CVE-2026-139932 (2026-12-08) |  |
-| PowerShell 7 | 36 | 7.6.7 | CVE-2026-96251 (2026-10-13) |  |
+| PowerShell 7 | 38 | 7.7.1 | CVE-2026-142659 (2026-12-08) |  |
 | SQL Server Management Studio | 2 | 22.8.2 | CVE-2026-65669 (2026-09-08) |  |
 | Eclipse Temurin (Java) | 0 | - | - | |
 | KeePass 2 | 3 | 2.54 | CVE-2023-32784 (2023-05-15) |  |
