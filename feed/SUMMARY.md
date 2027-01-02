@@ -1,6 +1,6 @@
 # CVE feed summary
 
-Generated 2027-01-01T11:34:50Z - High/Critical (CVSS 7.0+) only.
+Generated 2027-01-02T10:46:09Z - High/Critical (CVSS 7.0+) only.
 
 | App | Vulnerable ranges | Highest fixed version | Newest CVE | Actively exploited |
 |---|---|---|---|---|
